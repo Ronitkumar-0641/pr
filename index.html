@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Princess Aarohi 💜</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Lato:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Particle Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Music Toggle -->
+  <button id="musicBtn" class="music-btn" aria-label="Toggle music">🎵</button>
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Landing Screen -->
+  <section id="landingScreen" class="screen active">
+    <div class="landing-content">
+      <p class="for-text">For my Princess</p>
+      <h1 class="name-text">Aarohi 💜</h1>
+      <p class="sub-text">I made something special<br/>for someone very special</p>
+      <button id="startBtn" class="start-btn">Tap here if you still love me a little 🌙</button>
+    </div>
+  </section>
+
+  <!-- Main Experience Screen -->
+  <section id="mainScreen" class="screen">
+
+    <!-- SVG Tree -->
+    <div class="tree-container">
+      <svg id="magicTree" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg">
+        <!-- Trunk -->
+        <path d="M145 390 Q140 340 148 300 Q152 260 145 220" stroke="#8B5CF6" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <!-- Root left -->
+        <path d="M145 390 Q120 395 100 385" stroke="#7C3AED" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <!-- Root right -->
+        <path d="M145 390 Q168 395 188 382" stroke="#7C3AED" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <!-- Branch left big -->
+        <path d="M148 300 Q110 270 70 255" stroke="#8B5CF6" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <!-- Branch right big -->
+        <path d="M148 300 Q188 270 228 255" stroke="#8B5CF6" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <!-- Branch left small -->
+        <path d="M148 260 Q118 235 92 225" stroke="#9D77F5" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- Branch right small -->
+        <path d="M148 260 Q178 235 205 222" stroke="#9D77F5" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <!-- Branch top left -->
+        <path d="M147 230 Q125 205 100 195" stroke="#B197FC" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- Branch top right -->
+        <path d="M147 230 Q168 202 192 193" stroke="#B197FC" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- Crown circles (foliage blobs) -->
+        <circle cx="150" cy="185" r="55" fill="rgba(139,92,246,0.18)" class="foliage"/>
+        <circle cx="90"  cy="210" r="42" fill="rgba(167,139,250,0.16)" class="foliage"/>
+        <circle cx="210" cy="208" r="42" fill="rgba(167,139,250,0.16)" class="foliage"/>
+        <circle cx="130" cy="155" r="38" fill="rgba(196,181,253,0.18)" class="foliage"/>
+        <circle cx="172" cy="152" r="36" fill="rgba(196,181,253,0.18)" class="foliage"/>
+        <circle cx="150" cy="138" r="30" fill="rgba(221,214,254,0.20)" class="foliage"/>
+        <!-- Glow overlay (shown in final scene) -->
+        <circle id="treeGlow" cx="150" cy="175" r="75" fill="rgba(167,139,250,0)" class="tree-glow"/>
+      </svg>
+
+      <!-- Falling petals container -->
+      <div id="petalsContainer"></div>
+    </div>
+
+    <!-- Message Display -->
+    <div id="messageBox" class="message-box">
+      <p id="messageText" class="message-text"></p>
+    </div>
+
+    <!-- Tap Button -->
+    <button id="tapBtn" class="tap-btn">Tap to reveal 💜</button>
+
+    <!-- Hold Button -->
+    <button id="holdBtn" class="hold-btn">Hold here 🤍</button>
+
+    <!-- Hold Message -->
+    <div id="holdMsg" class="hold-msg">I'm not giving up on us. Ever.</div>
+
+    <!-- Final Scene -->
+    <div id="finalScene" class="final-scene hidden">
+      <p class="final-text">I'm sorry, Aarohi.</p>
+      <p class="final-text">I love you, Princess.</p>
+      <p class="final-text final-emoji">Please wait for me 💜</p>
+    </div>
+
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

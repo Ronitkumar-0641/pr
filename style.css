@@ -1,0 +1,290 @@
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --purple-deep:   #5B21B6;
+  --purple-mid:    #7C3AED;
+  --purple-soft:   #A78BFA;
+  --purple-pale:   #DDD6FE;
+  --lavender:      #EDE9FE;
+  --pink-soft:     #FBCFE8;
+  --white:         #fff;
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  font-family: 'Lato', sans-serif;
+  background: linear-gradient(145deg, #1e0533 0%, #3b1278 35%, #6d28d9 65%, #c4b5fd 100%);
+}
+
+/* Particle canvas behind everything */
+#particleCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== Music Button ===== */
+.music-btn {
+  position: fixed;
+  top: 16px; right: 16px;
+  z-index: 100;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 50%;
+  width: 44px; height: 44px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
+}
+.music-btn:hover { transform: scale(1.1); background: rgba(255,255,255,0.22); }
+.music-btn.playing { animation: spin 4s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== Screens ===== */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+.screen.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ===== Landing ===== */
+.landing-content {
+  text-align: center;
+  padding: 24px;
+  animation: floatUp 1.2s ease both;
+}
+@keyframes floatUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+.for-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.2rem, 5vw, 2rem);
+  color: var(--purple-pale);
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+.name-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2.8rem, 12vw, 5rem);
+  color: #fff;
+  text-shadow: 0 0 30px rgba(167,139,250,0.9), 0 0 60px rgba(139,92,246,0.5);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+.sub-text {
+  font-size: clamp(0.9rem, 3.5vw, 1.15rem);
+  color: var(--purple-pale);
+  line-height: 1.8;
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+.start-btn {
+  background: linear-gradient(135deg, #7C3AED, #A78BFA);
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 32px;
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1rem, 4.5vw, 1.4rem);
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(124,58,237,0.6), 0 4px 20px rgba(0,0,0,0.3);
+  transition: transform 0.2s, box-shadow 0.3s;
+}
+.start-btn:hover, .start-btn:active {
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(167,139,250,0.8), 0 4px 24px rgba(0,0,0,0.3);
+}
+
+/* ===== Main Screen Layout ===== */
+#mainScreen {
+  flex-direction: column;
+  gap: 0;
+  padding: 20px 16px 120px;
+  justify-content: flex-start;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ===== Tree ===== */
+.tree-container {
+  position: relative;
+  width: min(280px, 80vw);
+  margin: 0 auto;
+  flex-shrink: 0;
+}
+#magicTree {
+  width: 100%;
+  filter: drop-shadow(0 0 12px rgba(139,92,246,0.5));
+  animation: treeSway 6s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes treeSway {
+  0%, 100% { transform: rotate(-1deg); }
+  50%       { transform: rotate(1deg);  }
+}
+.foliage { animation: foliagePulse 4s ease-in-out infinite alternate; }
+.foliage:nth-child(odd)  { animation-delay: 0.5s; }
+.foliage:nth-child(even) { animation-delay: 1.2s; }
+@keyframes foliagePulse {
+  from { opacity: 0.7; }
+  to   { opacity: 1;   }
+}
+.tree-glow { transition: fill 1.5s ease; }
+
+/* ===== Petals ===== */
+#petalsContainer {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.petal {
+  position: absolute;
+  width: 12px; height: 12px;
+  border-radius: 50% 0 50% 0;
+  opacity: 0.85;
+  animation: petalFall linear forwards;
+  top: 20%;
+}
+@keyframes petalFall {
+  0%   { transform: translateY(0) rotate(0deg) scale(1);   opacity: 0.9; }
+  80%  { opacity: 0.6; }
+  100% { transform: translateY(280px) rotate(540deg) scale(0.5); opacity: 0; }
+}
+
+/* ===== Message Box ===== */
+.message-box {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 20px;
+  margin: 8px auto 4px;
+  width: 100%;
+  max-width: 400px;
+}
+.message-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.3rem, 5.5vw, 1.9rem);
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0 20px rgba(167,139,250,0.7);
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.message-text.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== Tap Button ===== */
+.tap-btn {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(167,139,250,0.6);
+  border-radius: 50px;
+  color: var(--purple-pale);
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1rem, 4vw, 1.3rem);
+  padding: 14px 28px;
+  cursor: pointer;
+  margin: 4px auto 8px;
+  display: block;
+  transition: background 0.3s, transform 0.15s, box-shadow 0.3s;
+  box-shadow: 0 0 16px rgba(139,92,246,0.3);
+}
+.tap-btn:hover, .tap-btn:active {
+  background: rgba(167,139,250,0.2);
+  transform: scale(1.04);
+  box-shadow: 0 0 28px rgba(167,139,250,0.5);
+}
+
+/* ===== Hold Button ===== */
+.hold-btn {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(6px);
+  border: 1.5px solid rgba(251,207,232,0.5);
+  border-radius: 50px;
+  color: var(--pink-soft);
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(0.95rem, 3.8vw, 1.2rem);
+  padding: 12px 26px;
+  cursor: pointer;
+  margin: 0 auto 6px;
+  display: block;
+  transition: background 0.3s, transform 0.15s;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hold-btn:active { transform: scale(0.97); background: rgba(251,207,232,0.12); }
+
+/* Hold progress ring */
+.hold-btn {
+  position: relative;
+  overflow: hidden;
+}
+.hold-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #FBCFE8, #A78BFA);
+  transition: width 2s linear;
+  border-radius: 0 0 50px 50px;
+}
+.hold-btn.holding::after { width: 100%; }
+
+/* ===== Hold Message ===== */
+.hold-msg {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.1rem, 4.5vw, 1.5rem);
+  color: var(--pink-soft);
+  text-align: center;
+  text-shadow: 0 0 16px rgba(251,207,232,0.7);
+  opacity: 0;
+  transform: scale(0.85);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  padding: 6px 20px;
+}
+.hold-msg.visible { opacity: 1; transform: scale(1); }
+
+/* ===== Final Scene ===== */
+.final-scene {
+  text-align: center;
+  padding: 16px;
+  animation: fadeInUp 1s ease both;
+}
+.final-scene.hidden { display: none; }
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.final-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.5rem, 6.5vw, 2.4rem);
+  color: #fff;
+  text-shadow: 0 0 24px rgba(167,139,250,0.9), 0 0 50px rgba(139,92,246,0.5);
+  line-height: 1.7;
+}
+.final-emoji { font-size: clamp(1.6rem, 7vw, 2.6rem); margin-top: 6px; }
